@@ -4,7 +4,9 @@ import DocumentationIcon from './icons/IconDocumentation.vue'
 import NumOneIcon from './icons/IconOne.vue'
 import NumTwoIcon from './icons/IconTwo.vue'
 import axios from 'axios'
-import { ref } from 'vue'
+import {onMounted, ref} from 'vue'
+import { stack } from "@/store";
+
 const userName = ref('')
 let activeColor = ref('green')
 
@@ -24,6 +26,42 @@ function getUser() {
 
 const ageOfRegistered = '';
 
+onMounted(() => {
+  const versions = [
+    "JavaScript",
+    "ECMAScript",
+    "ES6",
+    "ES2020",
+    "ES2021",
+    "ES2022",
+    "ES2023",
+    "ES2024",
+    "ES2025"
+  ];
+
+  const element = document.getElementById("js-word");
+
+  let index = 0;
+
+  function changerTexte() {
+
+    if (!element) return;
+
+    element.classList.add("changing");
+
+    setTimeout(() => {
+      index = (index + 1) % versions.length;
+      element.textContent = versions[index];
+
+      element.classList.remove("changing");
+
+      setTimeout(changerTexte, 2000);
+    }, 200);
+  }
+
+  setTimeout(changerTexte, 2000);
+})
+
 </script>
 
 <template>
@@ -33,9 +71,9 @@ const ageOfRegistered = '';
     </template>
     <template #heading>Présentation</template>
 
-    Vous trouverez ci-dessous une liste de tâches de difficultés croissantes, afin d'évaluer votre maitrise de : <u>Javascript, HTML, CSS et VueJS</u>.<br/>
-    <br/>    
-
+    Vous trouverez ci-dessous une liste de tâches de difficultés croissantes, afin d'évaluer votre
+    maitrise de : <u><span id="js-word">Javascript</span>, <input type="text" value="HTML" disabled>, <span class="gradient-text">CSS</span> et {{ stack.vue }} (Cliquer sur les numéro d'étapes pour changer ma version)</u>.<br />
+    <br />
   </EvaluationItem>
 
   <EvaluationItem>
@@ -84,5 +122,56 @@ const ageOfRegistered = '';
 }
 .age{
   color: blue;
+}
+
+.gradient-text {
+  display: inline-block;
+
+  background: linear-gradient(
+      90deg,
+      #ff0080,
+      #7928ca,
+      #0070f3,
+      #00dfd8,
+      #ff0080
+  );
+
+  background-size: 300% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation:
+      gradient 4s linear infinite,
+      flip 3s ease-in-out infinite;
+}
+
+@keyframes gradient {
+  from {
+    background-position: 0% center;
+  }
+  to {
+    background-position: 300% center;
+  }
+}
+
+@keyframes flip {
+  0%, 70%, 100% {
+    transform: rotateY(0deg);
+  }
+  85% {
+    transform: rotateY(180deg);
+  }
+}
+
+#js-word {
+  display: inline-block;
+  min-width: 12ch;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#js-word.changing {
+  opacity: 0.4;
+  transform: translateY(3px);
 }
 </style>
