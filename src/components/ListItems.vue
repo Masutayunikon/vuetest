@@ -142,7 +142,7 @@ const ageOfRegistered = computed(() => {
     <template #heading>Actualiser le résultat</template>
     D'abord, le numéro de cette étape devrait être un 3, donc à vous de corriger ça !<br/>
     Ensuite, vous devrez créer une propriété Computed, qui calcule et actualise l'age qu'avait la personne ci-dessus, lors de son inscription.<br/>
-    <div v-if="ageOfRegistered != ''" class="age">
+    <div v-if="ageOfRegistered != null" class="age">
       Son age à l'inscription était {{ ageOfRegistered }} ans.
     </div>
     <br/>
