@@ -4,25 +4,50 @@ import DocumentationIcon from './icons/IconDocumentation.vue'
 import NumOneIcon from './icons/IconOne.vue'
 import NumTwoIcon from './icons/IconTwo.vue'
 import axios from 'axios'
-import { ref } from 'vue'
-const userName = ref('')
+import {onBeforeMount, onMounted, ref} from 'vue'
+
+
+const person = ref<{name: string | null, email: string | null, photo: string | null}>({
+  name: null,
+  email: null,
+  photo: null,
+})
+
 let activeColor = ref('green')
 
 function getUser() {
-  axios.get('https://randomuser.me/api/')
-  .then(function (response) {
-    const name = response.data.results[1].name;
-    userName.value = name.title + ' ' + 
-                     name.first + ' ' + 
-                     name.last;
-  })
-  .catch(function (error) {
-    activeColor = ref('red')
-    userName.value = error
-  })
+  axios
+      .get('https://randomuser.me/api/')
+      .then(function (response) {
+        const user = response?.data?.results?.[0];
+
+        if (!user) {
+          console.error('Aucun utilisateur trouvé dans la réponse API');
+          return;
+        }
+
+        if (!user.name || !user.email || !user.picture) {
+          console.error('Données utilisateur incomplètes');
+          return;
+        }
+
+        person.value.name =
+            `${user.name.title} ${user.name.first} ${user.name.last}`;
+
+        person.value.email = user.email;
+        person.value.photo = user.picture.thumbnail;
+
+      })
+      .catch(function (error) {
+        console.error('Erreur lors de la récupération du profil :', error);
+      });
 }
 
 const ageOfRegistered = '';
+
+onMounted(() => {
+  getUser();
+});
 
 </script>
 
@@ -52,14 +77,24 @@ const ageOfRegistered = '';
 
   <EvaluationItem>
     <template #icon>
-      <NumTwoIcon class="icon"/>
+      <NumTwoIcon class="icon" />
     </template>
     <template #heading>Débogage Javascript</template>
-    Ici, il y a un bogue qui empêche d'afficher le nom d'une personne. Vous devez comprendre le résultat de la requête et corriger ce bogue. <br/>
-    En bonus, vous devrez afficher l'email et l'image au format vignette de la personne.<br/>
+    Ici, il y a un bogue qui empêche d'afficher le nom d'une personne. Vous devez comprendre le
+    résultat de la requête et corriger ce bogue. <br />
+    En bonus, vous devrez afficher l'email et l'image au format vignette de la personne.<br />
     <button variant="primary" v-on:click="getUser">Obtenir un nom</button>
-    <br/>
-    <p :style="{color: activeColor}"> {{ userName }} </p>
+    <br />
+    <br />
+    <div v-if="person.name" style="width: 200px; display: flex; gap: 10px;">
+      <img style="width: 64px; height: 64px;" :src="person.photo"/>
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <span>{{person.name}}</span>
+        <a :href="`mailto:${person.email}`">
+          {{ person.email }}
+        </a>
+      </div>
+    </div>
   </EvaluationItem>
 
   <EvaluationItem>
