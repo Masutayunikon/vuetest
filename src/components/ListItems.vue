@@ -72,7 +72,7 @@ onMounted(() => {
     <template #heading>Présentation</template>
 
     Vous trouverez ci-dessous une liste de tâches de difficultés croissantes, afin d'évaluer votre
-    maitrise de : <u><span id="js-word">Javascript</span>, <input type="text" value="HTML" disabled>, <span class="gradient-text">CSS</span> et {{ stack.vue }} (Cliquer sur les numéro d'étapes pour changer ma version)</u>.<br />
+    maitrise de : <u><span id="js-word">Javascript</span>, <input type="text" value="HTML" disabled>, <span class="gradient-text">CSS</span> et {{ stack.vue }} (Cliquez sur les numéros des étapes pour changer de version.)</u>.<br />
     <br />
   </EvaluationItem>
 
